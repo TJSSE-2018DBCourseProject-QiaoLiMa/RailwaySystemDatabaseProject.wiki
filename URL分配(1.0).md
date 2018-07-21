@@ -1,28 +1,38 @@
 [TOC]
 
+# 接口编号（前端）
 
+#### 1-100 袁昊 
+
+#### 101-200 赵欣宇+肖睿 
+
+#### 201-300 陶思霖
 
 # 问题接口
 
 #### 9.修改过，请前端查看修改后是否有接口能满足“修改”
 
-#### 101. 103.合并
 
-#### 107.修改过
 
-#### 105. 修改过
+#### 101+103+107=107
 
-#### 110. 120.合并
+#### 110+120
 
-#### 118.你是想做条形图还是折线图？此接口需要沟通！
+#### 103+115+118
+
+#### 112+122
+
+
 
 #### 207.修改过
 
 
 
-# 基础
+# 后端分配
 
-## train
+# 基础     郎+韦
+
+## train       韦
 
 #### 1.查询列车状态
 
@@ -88,7 +98,7 @@
 
 
 
-## carriage
+## carriage      韦 
 
 #### 7.修改车厢运行状态
 
@@ -119,7 +129,7 @@
 
 
 
-## route
+## route      郎
 
 #### 15.删除route
 
@@ -143,7 +153,7 @@
 
 
 
-## track
+## track      郎
 
 #### 9.查找该route上track
 
@@ -242,11 +252,11 @@
 
 
 
-## station
+## station      郎
 
 
 
-#### 116.⽤用户输⼊入城市，显示该城市全部站点
+#### 116.⽤户输⼊城市，显示该城市全部站点
 
 ##### city GET
 
@@ -361,70 +371,35 @@
 
 
 
-#### 105.所有站点流量统计
-
-##### flowAllStations GET
-
-{
-"Date":"2018/07/21"，
-"FlowInOut":"流⼊入流量量"
-}
-//CurrentDate是当前⽇日期，
-//FlowInOut表示统计的是流量量类型，in流⼊入流量量，out流出流量量
-
-返回：
-{
-"TopStations":[
-{"StationName":"上海海虹桥站","FlowNumber":10000},
-{"StationName":"上海海站","FlowNumber":9000},
-{"StationName":"北北京⻄西站","FlowNumber":8000},
-{"StationName":"安亭北北站","FlowNumber":7000},
-{"StationName":"上海海南站","FlowNumber":6000},
-{"StationName":"北北京东站","FlowNumber":5000},
-{"StationName":"北北京南站","FlowNumber":4000},
-{"StationName":"北北京北北站","FlowNumber":3000},
-{"StationName":"南京站","FlowNumber":2000},
-{"StationName":"杭州站","FlowNumber":1000}
-]
-}
-//从前到后分别是前⼗十名的站点及其对应的客流量量。
 
 
-
-# 货运
+# 货运     韦
 
 ## freightOrder
 
-#### 101.统计时间段订单数
+#### 107.订单统计
 
 ##### count GET
 
 {
+"queryType":"passengerCount"
+
 "from":"2018/07/20/19:32:15"
 
 “to“:“2019/07/20/19:32:15"
 
 }
 
-返回：
+"freightCount","freightDailyCount"
+
+//queryType为"frightCount"时
 {
 "freightOrderNumber":1500
 }
 
-#### 107.统计每日订票量
-
-##### dailyCount GET
-
+//queryType为"freightDailyCount"时
 {
-"from":"2018/07/20/19:32:15"
-
-“to“:“2019/07/20/19:32:15"
-
-}
-
-返回：
-{
-"DailyOrderFlow":[
+"dailyOrderFlow":[
 {"Date":"2018/07/20","freightOrderNumber":1500},
 {"Date":"2018/07/19","freightOrderNumber":1400},
 {"Date":"2018/07/18","freightOrderNumber":1300},
@@ -433,7 +408,6 @@
 {"Date":"2018/07/11","freightOrderNumber":1500}
 ]
 }
-
 
 ## priceList
 
@@ -472,20 +446,9 @@
 
 
 
-# 客运
+# 客运         周
 
 ## user
-
-#### 109.当前系统内账户数
-
-##### count GET
-
-返回:
-{
-"AccountNumber":3000000
-}
-
-//返回值为当前系统内账户数
 
 #### 211.注册
 
@@ -512,6 +475,18 @@
 "ID"：输入
 "newPassword"：输入
 }
+
+
+
+#### 109.当前系统内账户数
+
+##### count GET
+
+返回:
+{
+"AccountNumber":3000000
+}
+//返回值为当前系统内账户数
 
 
 
@@ -577,56 +552,30 @@
 
 
 
-#### 110.某日列车上座率
-
-##### attendance GET
-
-{
-
-"TrainNumber":"Z196",
-
-"Date":"2018/07/21"
-}
-
-返回：
-{
-"Percent":69.22%
-}
-
-"TrainNumber":"all“统计所有车上座率
-
-
-
-#### 101.统计订单数
+#### 107.订单统计
 
 ##### count GET
 
 {
+"queryType":"passengerCount"
+
 "from":"2018/07/20/19:32:15"
 
 “to“:“2019/07/20/19:32:15"
 
 }
 
+//queryType为"passengerCount","passengerDailyCount"
+
 返回：
+//queryType为"passengerCount"时
 {
 "passengerOrderNumber":1500
 }
 
-#### 107.统计每日订票量
-
-##### dailyCount GET
-
+//queryType为"freightDailyCount"时
 {
-"from":"2018/07/20/19:32:15"
-
-“to“:“2019/07/20/19:32:15"
-
-}
-
-返回：
-{
-"DailyOrderFlow":[
+"dailyOrderFlow":[
 {"Date":"2018/07/20","passengerOrderNumber":1500},
 {"Date":"2018/07/19","passengerOrderNumber":1400},
 {"Date":"2018/07/18","passengerOrderNumber":1300},
@@ -635,6 +584,8 @@
 {"Date":"2018/07/11","passengerOrderNumber":1500}
 ]
 }
+
+
 
 #### 219.查询订单
 
@@ -691,7 +642,107 @@ Or
 
 
 
-# 运营
+#### 110+120.某日列车上座率
+
+##### attendance GET
+
+{
+
+"TrainNumber":"Z196",
+
+"Date":"2018/07/21"//若TrainNumber:"all"则无该属性
+
+}
+
+返回：
+
+{
+
+"Percent":0.6922
+
+}
+
+//"TrainNumber":"all“统计所有车上座率
+
+
+
+#### 103+105+118 流量统计
+
+##### flowCount GET
+
+//以下三种输入输出格式按照queryType依次为"topStations","someStations","pastTenTotal"来区分
+
+统计最高的十个站点客流量
+{
+"queryType":"topStations",
+"Date":"2018/07/21",
+"FlowInOut":"流⼊入流量量"
+}
+//CurrentDate是当前⽇日期，
+//FlowInOut表示统计的是流量量类型，in流⼊入流量量，out流出流量量
+
+返回：
+{
+"TopStations":[
+{"StationName":"上海海虹桥站","FlowNumber":10000},
+{"StationName":"上海海站","FlowNumber":9000},
+{"StationName":"北北京⻄西站","FlowNumber":8000},
+{"StationName":"安亭北北站","FlowNumber":7000},
+{"StationName":"上海海南站","FlowNumber":6000},
+{"StationName":"北北京东站","FlowNumber":5000},
+{"StationName":"北北京南站","FlowNumber":4000},
+{"StationName":"北北京北北站","FlowNumber":3000},
+{"StationName":"南京站","FlowNumber":2000},
+{"StationName":"杭州站","FlowNumber":1000}
+]
+}
+//从前到后分别是前⼗十名的站点及其对应的客流量量。
+
+统计站点客流量量
+{
+"queryType":"someStations",
+"stations":[
+{"stationName":"上海海虹桥站"},
+{"stationName":"上海海站"},
+{"stationName":"上海海南站"},
+],
+"flowType":"按⽇日查询"，
+"flowInOut":"流⼊入流量量"
+}
+//flowType流量量类型，包括：1.按⽇日查询 2.按⽉月查询 3.按年年查 询
+
+返回:
+{
+"flowResult":[
+{"flowNumber":1000},
+{"flowNumber":1000},
+{"flowNumber":1000},
+}
+//flowResult与stations⼀一⼀一对应，表示每个站点的客流量量。
+
+展示过去10天的每⽇日流量量
+期限：10天（查询当前⽇日期之前的10天内每天的订单数）
+{
+"queryType":"pastTenTotal",
+
+}
+
+返回：
+{
+"dailyOrderFlow":[
+{"Date":"2018/07/20","orderNumber":1500},
+{"Date":"2018/07/19","orderNumber":1400},
+{"Date":"2018/07/18","orderNumber":1300},
+{"Date":"2018/07/17","orderNumber":1200},
+……
+{"Date":"2018/07/11","OrderNumber":1500}
+]
+}
+//传回的数组应包含10个元素，即过去⼗十天⾥里里每天的⽇日期和对 应的订单数。
+
+
+
+# 运营        张
 
 
 
@@ -752,6 +803,35 @@ Or
 
 ## dynamicInfo
 
+
+
+### 112+122.列车准点率
+
+##### on-time GET
+
+{
+"trainNumber":"Z196",
+
+"timeFrame":"过去⼀一周"//若"trainNumber":"yesterdayAll"则无该属性
+}
+//timeFrame准点率统计期限：
+//1.过去⼀一周、 2.过去⼀一⽉月、 3.过去⼀一年年 
+
+返回：
+//若"trainNumber":"yesterdayAll"
+{
+"YesterdayFiducialPercent":69.22%
+//返回值为昨天所有列列⻋车的准点率。
+}
+
+否则
+{
+"fiducialRate":0.7822
+}
+//"fiducialRate"计算⽅方式为⽤用（过去⼀一周、 过去⼀一⽉月、 过去 ⼀一年年 ）该⻋车次准点的次数/全部次数。
+
+
+
 #### 20.添加可变时刻表
 
 #### index POST
@@ -782,23 +862,6 @@ Or
 	"stationOrder": 0,
 	"DATE": 5/20/2018
 }
-
-
-
-### 112.某日所有列车准点率
-
-##### on-time GET
-
-{
-"Date":"2018/07/21"
-}
-
-返回：
-{
-"YesterdayFiducialPercent":69.22%
-}
-
-//返回值为昨天所有列列⻋车的准点率。
 
 
 
@@ -847,7 +910,67 @@ Or
 "position"：
 }
 
-#### 
+## crew
+
+#### 205.添加乘务组
+
+##### index POST
+
+资源：crewTable
+方法：POST
+参数：
+{
+"crewID"： 自动生成
+}
+
+#### 206.删除乘务组
+
+##### index DELETE
+
+资源：crewTable，crew_staffTable
+方法：DELETE
+参数：
+{
+"crewID"：输入
+} 
+
+#### 207.修改乘务组信息
+
+##### index PUT
+
+资源：crewTable，crew_staffTable
+方法：PUT
+参数：
+
+{
+"crewID"：
+"numberOfPeople"：
+"chiefOfCrew"：
+"mainDriver"：
+"viceDriver"：
+}
+
+
+
+#### 209.查询乘务组
+
+##### index GET
+
+资源：crewTable，crew_staffTable
+方法：GET
+参数：
+{
+"crewID"：输入
+}
+
+210.返回：
+{
+"crewID"：
+"numberOfPeople"：
+"chiefOfCrew"：
+"mainDriver"：
+"viceDriver"：
+}
 
 
 
